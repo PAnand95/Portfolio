@@ -6,7 +6,7 @@ import * as THREE from "three"
 
 function AnimatedParticles() {
   const particlesRef = useRef<THREE.Points>(null)
-  const particleCount = 100 // Restored original particle count
+  const particleCount = 50 // Reduced particle count from 100 to 50 for better performance on mobile
 
   const positions = useMemo(() => {
     const pos = new Float32Array(particleCount * 3)
@@ -20,13 +20,13 @@ function AnimatedParticles() {
 
   useFrame((state) => {
     if (particlesRef.current) {
-      particlesRef.current.rotation.x = state.clock.elapsedTime * 0.02
-      particlesRef.current.rotation.y = state.clock.elapsedTime * 0.03
+      particlesRef.current.rotation.x = state.clock.elapsedTime * 0.01 // Reduced rotation speed for smoother performance
+      particlesRef.current.rotation.y = state.clock.elapsedTime * 0.015
 
       const positions = particlesRef.current.geometry.attributes.position.array as Float32Array
       for (let i = 0; i < particleCount; i++) {
-        positions[i * 3 + 1] += Math.sin(state.clock.elapsedTime * 0.5 + i) * 0.005
-        positions[i * 3] += Math.cos(state.clock.elapsedTime * 0.3 + i * 0.5) * 0.003
+        positions[i * 3 + 1] += Math.sin(state.clock.elapsedTime * 0.3 + i) * 0.003
+        positions[i * 3] += Math.cos(state.clock.elapsedTime * 0.2 + i * 0.5) * 0.002
       }
       particlesRef.current.geometry.attributes.position.needsUpdate = true
     }
@@ -47,11 +47,11 @@ function FloatingDiamonds() {
 
   useFrame((state) => {
     if (diamondsRef.current) {
-      diamondsRef.current.rotation.y = state.clock.elapsedTime * 0.1
+      diamondsRef.current.rotation.y = state.clock.elapsedTime * 0.05 // Reduced rotation speed for better performance
       diamondsRef.current.children.forEach((diamond, index) => {
-        diamond.position.y = Math.sin(state.clock.elapsedTime * 0.8 + index) * 2
-        diamond.rotation.x = state.clock.elapsedTime * (0.3 + index * 0.1)
-        diamond.rotation.z = state.clock.elapsedTime * (0.2 + index * 0.05)
+        diamond.position.y = Math.sin(state.clock.elapsedTime * 0.4 + index) * 2
+        diamond.rotation.x = state.clock.elapsedTime * (0.15 + index * 0.05)
+        diamond.rotation.z = state.clock.elapsedTime * (0.1 + index * 0.03)
       })
     }
   })
@@ -86,11 +86,11 @@ function FloatingCodeSymbols() {
 
   useFrame((state) => {
     if (symbolsRef.current) {
-      symbolsRef.current.rotation.x = state.clock.elapsedTime * 0.05
+      symbolsRef.current.rotation.x = state.clock.elapsedTime * 0.025 // Reduced rotation and movement speeds
       symbolsRef.current.children.forEach((symbol, index) => {
-        symbol.position.x = Math.sin(state.clock.elapsedTime * 0.6 + index) * 3
-        symbol.position.z = Math.cos(state.clock.elapsedTime * 0.4 + index) * 3
-        symbol.rotation.y = state.clock.elapsedTime * (0.4 + index * 0.1)
+        symbol.position.x = Math.sin(state.clock.elapsedTime * 0.3 + index) * 3
+        symbol.position.z = Math.cos(state.clock.elapsedTime * 0.2 + index) * 3
+        symbol.rotation.y = state.clock.elapsedTime * (0.2 + index * 0.05)
       })
     }
   })
@@ -124,11 +124,11 @@ function EnergyRings() {
 
   useFrame((state) => {
     if (ringsRef.current) {
-      ringsRef.current.rotation.z = state.clock.elapsedTime * 0.3
+      ringsRef.current.rotation.z = state.clock.elapsedTime * 0.15 // Reduced scaling animation speed
       ringsRef.current.children.forEach((ring, index) => {
-        const scale = 1 + Math.sin(state.clock.elapsedTime * 2 + index) * 0.2
+        const scale = 1 + Math.sin(state.clock.elapsedTime + index) * 0.1
         ring.scale.setScalar(scale)
-        ring.rotation.x = state.clock.elapsedTime * (0.2 + index * 0.1)
+        ring.rotation.x = state.clock.elapsedTime * (0.1 + index * 0.05)
       })
     }
   })
@@ -158,12 +158,10 @@ function EnergyRings() {
 export function ThreeBackground() {
   return (
     <div className="fixed inset-0 -z-10">
-      <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
-        <ambientLight intensity={0.3} />
-        <pointLight position={[10, 10, 10]} intensity={0.5} color="#7c3aed" />
-        <pointLight position={[-10, -10, -10]} intensity={0.3} color="#ec4899" />
-        <pointLight position={[0, 10, -10]} intensity={0.2} color="#3b82f6" />
-
+      <Canvas camera={{ position: [0, 0, 10], fov: 60 }} dpr={[1, 1.5]}>
+        <ambientLight intensity={0.2} /> // Reduced number of lights for better performance
+        <pointLight position={[10, 10, 10]} intensity={0.3} color="#7c3aed" />
+        <pointLight position={[-10, -10, -10]} intensity={0.2} color="#ec4899" />
         <AnimatedParticles />
         <FloatingDiamonds />
         <FloatingCodeSymbols />

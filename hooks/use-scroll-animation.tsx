@@ -13,17 +13,25 @@ export function useScrollAnimation(options: ScrollAnimationOptions = {}) {
   const [scrollDirection, setScrollDirection] = useState<"up" | "down">("down")
   const elementRef = useRef<HTMLElement>(null)
   const lastScrollY = useRef(0)
+  const throttleRef = useRef(false)
 
   useEffect(() => {
     if (typeof window === "undefined") return
 
     const handleScroll = () => {
+      if (throttleRef.current) return
+      throttleRef.current = true
+
       const currentScrollY = window.scrollY
       setScrollDirection(currentScrollY > lastScrollY.current ? "down" : "up")
       lastScrollY.current = currentScrollY
+
+      setTimeout(() => {
+        throttleRef.current = false
+      }, 16) // ~60fps throttle
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -74,7 +82,7 @@ export function useStaggeredAnimation(itemCount: number, delay = 150) {
           for (let i = 0; i < itemCount; i++) {
             const timeout = setTimeout(() => {
               setVisibleItems((prev) => [...prev, i])
-            }, i * delay)
+            }, i * 100)
             timeoutsRef.current.push(timeout)
           }
         } else {
@@ -91,7 +99,7 @@ export function useStaggeredAnimation(itemCount: number, delay = 150) {
       observer.unobserve(container)
       timeoutsRef.current.forEach(clearTimeout)
     }
-  }, [itemCount, delay])
+  }, [itemCount])
 
   return { containerRef, visibleItems }
 }

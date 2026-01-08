@@ -3,6 +3,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Added smooth scroll behavior and mobile-first responsive design */
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   /* Updated color scheme to sync background with text colors for better harmony */
   --background: oklch(0.97 0.008 270);
@@ -105,7 +110,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  /* Added new vibrant color variables */
   --color-tertiary: var(--tertiary);
   --color-quaternary: var(--quaternary);
   --color-destructive: var(--destructive);
@@ -152,7 +156,6 @@
   }
 }
 
-/* Updated custom animations and effects */
 @layer utilities {
   .animate-float {
     animation: float 8s ease-in-out infinite;
@@ -170,7 +173,6 @@
     animation: bounce 4s infinite;
   }
 
-  /* Added robot-specific animations */
   .animate-wave {
     animation: wave 2s ease-in-out infinite;
   }
@@ -179,7 +181,6 @@
     animation: waveReverse 2s ease-in-out infinite;
   }
 
-  /* Reduced animation durations for mobile performance */
   .animate-fade-in {
     animation: fadeIn 0.4s ease-out forwards;
   }
@@ -224,7 +225,6 @@
     animation: scaleIn 0.3s ease-out forwards;
   }
 
-  /* Updated gradient utilities to sync with new harmonized color scheme */
   .gradient-text {
     background: linear-gradient(135deg, oklch(0.42 0.24 270), oklch(0.52 0.27 320), oklch(0.57 0.24 220));
     -webkit-background-clip: text;
@@ -257,7 +257,6 @@
     background: linear-gradient(135deg, oklch(0.52 0.27 320), oklch(0.47 0.27 300));
   }
 
-  /* Added performance optimization classes */
   .gpu-accelerated {
     transform: translateZ(0);
     will-change: transform;
@@ -275,7 +274,6 @@
   }
 }
 
-/* Optimized keyframe animations with reduced complexity */
 @keyframes float {
   0%,
   100% {
@@ -286,7 +284,6 @@
   }
 }
 
-/* Updated glow animation with harmonized color values */
 @keyframes glow {
   0%,
   100% {
@@ -363,7 +360,6 @@
   }
 }
 
-/* Added media query to reduce animations on low-performance devices */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -375,6 +371,7 @@
   }
 }
 
+/* Enhanced mobile responsive styles and improved animation performance */
 @media (max-width: 768px) {
   .animate-float,
   .animate-glow,
@@ -386,17 +383,100 @@
     animation-iteration-count: 1;
   }
 
-  /* Disable Three.js background on smaller screens for better performance */
   .fixed.inset-0.-z-10 {
     display: none;
   }
+
+  /* Optimize spacing on mobile */
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  /* Reduce padding on mobile for better space usage */
+  .px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .py-20 {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
 }
 
-/* Added tablet optimizations */
+@media (max-width: 640px) {
+  /* Further optimize for small screens */
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  /* Stack everything vertically */
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .flex-row {
+    flex-direction: column;
+  }
+
+  /* Optimize button sizes for touch */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improve readability with better line height on mobile */
+  p {
+    line-height: 1.6;
+  }
+}
+
+/* Tablet optimizations for medium screens */
 @media (max-width: 1024px) {
   .gradient-text,
   .gradient-border,
   .gradient-bg {
     will-change: auto;
+  }
+
+  /* Adjust animations for tablet performance */
+  .animate-float {
+    animation-duration: 6s;
+  }
+
+  .animate-glow {
+    animation-duration: 2s;
+  }
+
+  /* Optimize spacing for tablets */
+  .gap-12 {
+    gap: 2rem;
+  }
+}
+
+/* Large screens - enable full animations */
+@media (min-width: 1025px) {
+  .animate-float {
+    animation-duration: 8s;
+  }
+
+  .animate-glow {
+    animation-duration: 3s;
   }
 }

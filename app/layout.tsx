@@ -22,6 +22,12 @@ export const metadata: Metadata = {
   description:
     "Frontend Developer | Backend Explorer | AI/ML Enthusiast - Final Year B.Tech Student passionate about full-stack development",
   generator: "v0.app",
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+    userScalable: true,
+  },
 }
 
 export default function RootLayout({
@@ -30,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${sourceSans.variable} antialiased`}>
+    <html lang="en" className={`${playfair.variable} ${sourceSans.variable} antialiased smooth-scroll`}>
       <body className="font-sans">{children}</body>
     </html>
   )
